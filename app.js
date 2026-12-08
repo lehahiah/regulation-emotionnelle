@@ -70,8 +70,13 @@ $('print').addEventListener('click',()=>{if(!checkExport())return;const view=$('
 $('delete-all').addEventListener('click',()=>{if(!records.length){alert('Aucune observation enregistrée.');return}if(confirm('Effacer définitivement toutes tes observations sur cet appareil ?')){if(!persist([]))return;resetForm();resetInstantForm();refresh();alert('Toutes les observations ont été effacées sur cet appareil.')}});
 const installedMode=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
 function installButtons(show){for(const id of ['install','install-home'])$(id).hidden=!show}
-function markInstalled(){installPrompt=null;installButtons(false);$('install-info').textContent='Application installée.';$('install-home-info').textContent='Application installée. Retrouve son icône sur ton écran d’accueil.';$('install-guide').open=false}
-if(installedMode()){$('install-guide').hidden=true;markInstalled()}
+const installGuide=$('install-guide'), guidePreference='point-ancrage-install-guide';
+function rememberGuide(){try{localStorage.setItem(guidePreference,installGuide.open?'open':'closed')}catch{}}
+function markInstalled(){installPrompt=null;installButtons(false);$('install-info').textContent='Application installée.';$('install-home-info').textContent='Application installée. Retrouve son icône sur ton écran d’accueil.';installGuide.open=false;rememberGuide()}
+if(installedMode()){markInstalled()}else{
+  try{installGuide.open=localStorage.getItem(guidePreference)!=='closed'}catch{installGuide.open=true}
+}
+installGuide.addEventListener('toggle',rememberGuide);
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;if(!installedMode())installButtons(true)});
 async function requestInstall(){if(!installPrompt)return;const prompt=installPrompt;installButtons(false);try{await prompt.prompt();const choice=await prompt.userChoice;if(choice.outcome==='accepted')markInstalled()}catch{}finally{installPrompt=null}}
 for(const id of ['install','install-home'])$(id).addEventListener('click',requestInstall);
