@@ -1,5 +1,36 @@
 'use strict';
-const CACHE='point-ancrage-v3-2';const ASSETS=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./favicon.ico','./favicon-32.png','./apple-touch-icon.png'];
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('point-ancrage-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET'||new URL(req.url).origin!==self.location.origin)return;const path=new URL(req.url).pathname;const known=ASSETS.some(asset=>new URL(asset,self.registration.scope).pathname===path);if(req.mode==='navigate'){event.respondWith(caches.match(new URL('./index.html',self.registration.scope).href).then(r=>r||fetch(req)));return}if(known)event.respondWith(caches.match(req).then(r=>r||fetch(req)))});
+const CACHE='point-ancrage-v3-3';
+const ASSETS=['./','./index.html','./style.css?v=3.3','./app.js?v=3.3','./manifest.webmanifest','./icon-192.png','./icon-512.png','./favicon.ico','./favicon-32.png','./apple-touch-icon.png'];
+const scoped=asset=>new URL(asset,self.registration.scope).href;
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const cache=await caches.open(CACHE);
+  await cache.addAll(ASSETS.map(asset=>new Request(scoped(asset),{cache:'reload'})));
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  const keys=await caches.keys();
+  await Promise.all(keys.filter(k=>k.startsWith('point-ancrage-')&&k!==CACHE).map(k=>caches.delete(k)));
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch',event=>{
+  const req=event.request,u=new URL(req.url);
+  if(req.method!=='GET'||u.origin!==self.location.origin)return;
+  const navigation=req.mode==='navigate'&&[scoped('./'),scoped('./index.html')].some(path=>new URL(path).pathname===u.pathname);
+  if(navigation){
+    event.respondWith((async()=>{
+      const cache=await caches.open(CACHE);
+      try{
+        const response=await fetch(req,{cache:'no-cache'});
+        if(!response.ok)throw new Error('navigation failed');
+        return response;
+      }catch{
+        const cached=await cache.match(scoped('./index.html'));
+        return cached||Response.error();
+      }
+    })());
+    return;
+  }
+  if(ASSETS.some(asset=>scoped(asset)===u.href)){
+    event.respondWith(caches.open(CACHE).then(async cache=>(await cache.match(req))||fetch(req)));
+  }
+});
