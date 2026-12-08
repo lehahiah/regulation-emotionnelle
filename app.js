@@ -1,8 +1,8 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const KEY='point-ancrage-observations-v1', PREF='point-ancrage-rythme-v1';
-const families=['Joie','Tristesse','Peur','Colère','Surprise','Dégoût','Honte','Culpabilité','Intérêt','Mépris','Je ne sais pas','Aucune émotion identifiée'];
-const moreEmotions=['Anxiété','Frustration','Soulagement','Sérénité','Fierté','Solitude','Impuissance','Ennui','Gratitude'];
+const families=['Joie','Sérénité','Tristesse','Peur','Anxiété','Colère','Surprise','Dégoût','Honte','Culpabilité','Intérêt','Mépris','Je ne sais pas','Aucune émotion identifiée'];
+const moreEmotions=['Frustration','Soulagement','Fierté','Solitude','Impuissance','Ennui','Gratitude'];
 // Des repères de vocabulaire, pas une classification obligatoire ni un diagnostic.
 const nuances={
  'Joie':['Plaisir','Contentement','Gaieté','Paix intérieure','Enthousiasme','Plénitude'],
