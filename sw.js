@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='point-ancrage-v3-4';
-const ASSETS=['./','./index.html','./style.css?v=3.4','./app.js?v=3.4','./manifest.webmanifest','./icon-192.png','./icon-512.png','./favicon.ico','./favicon-32.png','./apple-touch-icon.png'];
+const CACHE='point-ancrage-v3-5';
+const ASSETS=['./','./index.html','./style.css?v=3.5','./app.js?v=3.5','./manifest.webmanifest','./icon-192.png','./icon-512.png','./favicon.ico','./favicon-32.png','./apple-touch-icon.png'];
 const scoped=asset=>new URL(asset,self.registration.scope).href;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
