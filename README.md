@@ -1,6 +1,6 @@
 # Point d'ancrage — Journal d'observation émotionnelle
 
-Application web progressive (PWA) pour accompagner un groupe de régulation émotionnelle. Version 3.7.
+Application web progressive (PWA) pour accompagner un groupe de régulation émotionnelle. Version 3.8.
 
 ## Utilisation
 - Observer les émotions des trois dernières heures et l'instant présent, une à trois fois par jour.

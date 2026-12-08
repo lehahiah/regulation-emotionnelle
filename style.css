@@ -37,3 +37,15 @@ input[type=range]{padding:0;border:0;accent-color:var(--accent);height:34px;back
 .compare-row span{color:var(--muted);font-size:15px}
 @media(prefers-reduced-motion:reduce){.breath-circle{transition:none}}
 nav button{font-size:11.5px}
+
+/* Rappels */
+.rem-times{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.rem-days{margin:16px 0 0}
+#reminders .buttonstack{margin-top:16px}
+#rem-status{font-size:14px;color:var(--muted);padding-top:8px}
+.reminder-banner{background:var(--pale);border:1px solid #a9c5ba;border-radius:16px;padding:14px 16px;margin:0 0 14px;display:grid;gap:10px}
+.reminder-banner strong{display:block;color:var(--dark)}
+.reminder-banner small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.reminder-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.reminder-actions .primary,.reminder-actions .secondary{width:auto;flex:1;min-width:110px}
+body:not([data-view=home]):not([data-view=observe]) .reminder-banner{display:none}
