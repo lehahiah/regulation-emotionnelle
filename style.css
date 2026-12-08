@@ -55,3 +55,9 @@ body:not([data-view=home]):not([data-view=observe]) .reminder-banner{display:non
 .share-card .buttonstack{margin-top:12px}
 #share-status{min-height:1.2em}
 body[data-view=home] .install-guide{margin-bottom:14px}
+
+/* Pratique d'observation */
+.practice summary{cursor:pointer;list-style:none;position:relative;padding-right:24px}.practice summary::-webkit-details-marker{display:none}.practice summary:after{content:'+';position:absolute;right:0;top:0;font-size:23px;color:var(--accent);line-height:1}.practice[open] summary:after{content:'−'}
+.practice summary strong{display:block;color:var(--ink);font-size:16px}.practice summary small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.practice-content{border-top:1px solid var(--line);margin-top:13px;padding-top:6px}.practice-content ol{margin:8px 0 0;padding-left:22px;color:var(--muted);font-size:15px}.practice-content li{margin:6px 0}.practice-content strong{color:var(--ink)}
+.legend-hint{margin:-4px 0 10px!important}
