@@ -49,3 +49,9 @@ nav button{font-size:11.5px}
 .reminder-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .reminder-actions .primary,.reminder-actions .secondary{width:auto;flex:1;min-width:110px}
 body:not([data-view=home]):not([data-view=observe]) .reminder-banner{display:none}
+
+/* Partage */
+.share-text{font-size:15px;line-height:1.55;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0 0!important}
+.share-card .buttonstack{margin-top:12px}
+#share-status{min-height:1.2em}
+body[data-view=home] .install-guide{margin-bottom:14px}

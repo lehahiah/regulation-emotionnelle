@@ -110,6 +110,14 @@ $('reminder-later').addEventListener('click',()=>{rem.dismissed=$('reminder-bann
 $('rem-ics').addEventListener('click',remIcs);$('go-reminders').addEventListener('click',()=>{navigate('settings');$('reminders').scrollIntoView()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)remBanner()});setInterval(remBanner,60000);
 remInit();
+/* Partage de l'application. */
+const SHARE_URL='https://lehahiah.github.io/regulation-emotionnelle/';
+const shareLink=()=>/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,''):SHARE_URL;
+const SHARE_MSG='Point d’ancrage : un petit journal pour observer ses émotions, avec des exercices de respiration. Gratuit, sans compte, et tout reste sur ton téléphone. Tu peux même l’installer comme une application.';
+$('share-text').textContent=SHARE_MSG;
+if(navigator.share)$('share-btn').hidden=false;
+$('share-btn').addEventListener('click',async()=>{try{await navigator.share({title:'Point d’ancrage',text:SHARE_MSG,url:shareLink()});$('share-status').textContent='Merci de partager.'}catch(e){if(e&&e.name!=='AbortError')$('share-status').textContent='Le partage n’a pas pu s’ouvrir. Tu peux copier le message à la place.'}});
+$('share-copy').addEventListener('click',async()=>{const full=SHARE_MSG+'\n'+shareLink();try{await navigator.clipboard.writeText(full);$('share-status').textContent='Message copié : tu peux le coller dans une conversation.'}catch{const t=element('textarea');t.value=full;t.readOnly=true;document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();$('share-status').textContent=ok?'Message copié : tu peux le coller dans une conversation.':'Copie impossible ici. Voici l’adresse à transmettre : '+shareLink()}});
 read();remBanner();$('target').value=String(target);refresh();
 $('observation-form').addEventListener('submit',e=>{e.preventDefault();if(!storageOK)return;const r=recordFromForm();if(!Object.entries(r).some(([k,v])=>!['kind','id','timestamp','day'].includes(k)&&(Array.isArray(v)?v.length>0:!!v))){status('Choisis ou écris au moins une observation, même « Je ne sais pas ».');return}const next=editId?records.map(x=>x.id===editId?r:x):[...records,r];if(persist(next)){resetForm();refresh();status('Observation enregistrée sur cet appareil.');$('history-type').value='all';$('from').value=$('to').value='';navigate('history')}});
 $('cancel-edit').addEventListener('click',()=>{resetForm();status('')});document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.go)));
@@ -123,7 +131,7 @@ const installedMode=()=>window.matchMedia('(display-mode: standalone)').matches|
 function installButtons(show){for(const id of ['install','install-home'])$(id).hidden=!show}
 const installGuide=$('install-guide'), guidePreference='point-ancrage-install-guide';
 function rememberGuide(){try{localStorage.setItem(guidePreference,installGuide.open?'open':'closed')}catch{}}
-function markInstalled(){installPrompt=null;installButtons(false);$('install-info').textContent='Application installée.';$('install-home-info').textContent='Application installée. Retrouve son icône sur ton écran d’accueil.';installGuide.open=false;rememberGuide()}
+function markInstalled(){installPrompt=null;installButtons(false);$('install-info').textContent='Application installée.';$('install-home-info').textContent='Application installée. Retrouve son icône sur ton écran d’accueil.';installGuide.open=false;installGuide.hidden=true;rememberGuide()}
 if(installedMode()){markInstalled()}else{
   try{installGuide.open=localStorage.getItem(guidePreference)!=='closed'}catch{installGuide.open=true}
 }
