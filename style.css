@@ -72,3 +72,5 @@ input[type=range]{height:44px}
 .help-line.panel{text-align:left;max-width:none}
 .help-line strong{color:var(--ink)}
 .help-line a{color:var(--accent);font-weight:650;white-space:nowrap}
+
+body:not([data-view=home]):not([data-view=history]) .backup-banner{display:none}
