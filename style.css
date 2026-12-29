@@ -179,3 +179,9 @@ nav button{min-width:0;padding-inline:0;font-size:clamp(10px,2.85vw,12px);max-wi
 @media print{.reminder-banner{display:none!important}.rec>dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #emotion-wheel [role=button]{-webkit-tap-highlight-color:transparent}
 #instant .level-buttons button{scroll-margin-bottom:164px}
+.update-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 6px;font-size:14px;color:var(--muted)}
+.update-bar .link{min-height:44px;padding:6px 8px;font-size:14px}
+.update-bar .available{background:var(--accent);color:white;border-radius:12px;padding:8px 14px;text-decoration:none}
+#update-status{flex-basis:100%;margin:6px 0 0;padding:10px 12px;border-radius:12px;background:var(--pale);color:var(--dark)}
+#update-status:empty{display:none}
+.update-bar+.hero{padding-top:10px}

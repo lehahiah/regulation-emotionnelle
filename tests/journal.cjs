@@ -7,6 +7,7 @@ const path=require('node:path');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..');
 let version=process.env.V46_DIR||root;
+let simulated='';
 const mime={html:'text/html',css:'text/css',js:'application/javascript',webmanifest:'application/manifest+json',png:'image/png',ico:'image/x-icon'};
 const server=http.createServer((req,res)=>{
   const name=req.url.slice(1).split('?')[0]||'index.html';
@@ -15,7 +16,9 @@ const server=http.createServer((req,res)=>{
     res.writeHead(404);res.end();return;
   }
   res.writeHead(200,{'Content-Type':mime[name.split('.')[1]],'Cache-Control':'no-store'});
-  res.end(fs.readFileSync(file));
+  let contents=fs.readFileSync(file);
+  if(simulated&&['sw.js','index.html'].includes(name))contents=contents.toString().replaceAll('5.0.1',simulated);
+  res.end(contents);
 });
 const key='point-ancrage-observations-v1';
 async function test(browser){
@@ -142,7 +145,7 @@ async function test(browser){
     assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('point-ancrage-sauvegarde-v1')).last),undefined);
   }
   console.log('OK - intensités, nuances, filtres, CSV, JSON, aperçu imprimable et confidentialité');
-  await p.waitForFunction(async()=>!!navigator.serviceWorker.controller&&(await caches.keys()).length===1&&(await caches.keys())[0]==='point-ancrage-v5-0');
+  await p.waitForFunction(async()=>!!navigator.serviceWorker.controller&&(await caches.keys()).length===1&&(await caches.keys())[0]==='point-ancrage-v5-0-1');
   await context.setOffline(true);
   await p.reload();
   await tap('nav [data-view=instant]');
@@ -189,11 +192,62 @@ async function test(browser){
   assert.deepEqual(errors,[]);
   console.log('OK - réouverture hors ligne et largeurs de 320 à 900 px');
 }
+async function testUpdate(browser){
+  const c=await browser.newContext({viewport:{width:360,height:740},isMobile:true,hasTouch:true,locale:'fr-FR'});
+  const p=await c.newPage(), errors=[];
+  p.setDefaultTimeout(9000);
+  p.on('pageerror',e=>{errors.push(e.message);console.error(e)});
+  const url='http://127.0.0.1:'+server.address().port+'/';
+  await p.goto(url);
+  await p.waitForFunction(()=>navigator.serviceWorker.controller!==null);
+  const check=()=>p.tap('#app-update');
+  const status=async expected=>{
+    try{await p.waitForFunction(s=>document.querySelector('#update-status').textContent.includes(s),expected)}
+    catch(e){console.error(await p.innerText('#update-status'));throw e}
+  };
+  await check();
+  await status('est à jour');
+  await c.setOffline(true);
+  await check();
+  await status('Hors connexion');
+  await c.setOffline(false);
+  await p.tap('[data-go=instant]');
+  await p.tap('#emotion-wheel [aria-label="Peur"]');
+  await p.tap('#instant-save');
+  const before=await p.evaluate(k=>localStorage.getItem(k),key);
+  assert(before);
+  await p.tap('#journal-write');
+  await p.fill('#instantContext','brouillon');
+  await p.tap('nav [data-view=home]');
+  simulated='5.0.2';
+  await check();
+  await status('est prête');
+  assert.match(await p.innerText('#app-update'),/5\.0\.2/);
+  let asked=false;
+  p.once('dialog',async d=>{asked=true;await d.dismiss()});
+  await check();
+  assert(asked);
+  assert.equal(await p.inputValue('#instantContext'),'brouillon');
+  await p.tap('[data-go=instant]');
+  await p.tap('#instant-save');
+  const saved=await p.evaluate(k=>localStorage.getItem(k),key);
+  assert.equal(JSON.parse(saved).length,2);
+  await p.tap('nav [data-view=home]');
+  await c.setOffline(true);
+  await Promise.all([p.waitForEvent('load'),check()]);
+  assert.equal(await p.innerText('.update-bar span'),'V5.0.2');
+  assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),saved);
+  assert.equal(p.url(),url);
+  assert.deepEqual(errors,[]);
+  console.log('OK - vérification en ligne, hors connexion, mise à jour simulée, brouillon et conservation du journal');
+}
 (async()=>{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   let browser;
   try{
     browser=await chromium.launch({executablePath:process.env.CHROME,args:['--disable-gpu']});
-    await test(browser);
+    if(!process.env.UPDATE_ONLY)await test(browser);
+    version=root;
+    await testUpdate(browser);
   }finally{if(browser)await browser.close();server.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});
