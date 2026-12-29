@@ -122,3 +122,60 @@ body:not([data-view=home]):not([data-view=history]) .backup-banner{display:none}
  .synth .pattern-group{margin:8px 0}.synth .bar-row{margin:3px 0}.bar-row progress{margin:3px 0 5px}
  .synth h3{font-size:16px;margin:0}
 }
+
+/* Journal des émotions */
+nav{gap:0;padding-inline:2px}
+nav button{min-width:0;padding-inline:0;font-size:clamp(10px,2.85vw,12px);max-width:132px}
+@media (max-width:355px){nav button{letter-spacing:-.3px}.brand p{font-size:11px}}
+.journal-head h2{margin:0 0 14px;letter-spacing:-.7px;font-size:clamp(24px,6vw,32px);line-height:1.2}
+.journal-switch{display:flex;padding:4px;background:#dfece7;border-radius:15px;margin-bottom:16px}
+.journal-switch button,.level-buttons button,.remove-word{font:inherit;font-weight:600;border:0;background:transparent;color:var(--accent);cursor:pointer;min-height:44px}
+.journal-switch button{flex:1;border-radius:12px}
+.journal-switch button[aria-pressed=true]{background:white;box-shadow:0 2px 6px #183f3b12}
+.journal-row{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.journal-row h3{margin:0;font-size:17px}
+#instant .journal-picker{padding:10px 16px}
+#instant .journal-picker .journal-row{flex-wrap:nowrap}
+#picker-mode{padding:0 4px;min-width:44px;font-size:14px}
+#emotion-wheel{display:block;width:100%;margin:12px auto;max-width:375px;touch-action:manipulation}
+#emotion-wheel [role=button]{cursor:pointer;outline:none}
+#emotion-wheel [role=button] path:first-child{stroke:white;stroke-width:3;stroke-linejoin:round}
+#emotion-wheel [role=button]:is([aria-pressed=true],:focus-visible) path:first-child{stroke:var(--dark);stroke-width:4;paint-order:fill stroke}
+#emotion-wheel [role=button]:focus-visible path:first-child{stroke-dasharray:6 3}
+#emotion-wheel text{font:650 16px system-ui,sans-serif;fill:#173735;text-anchor:middle;pointer-events:none}
+#emotion-wheel [role=button] circle{fill:var(--dark)}
+#emotion-wheel .tick{fill:none;stroke:white;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#emotion-wheel [aria-pressed=false] :is(circle,.tick){visibility:hidden}
+#emotion-wheel .wheel-center text{font-size:15px;fill:var(--accent)}
+#eventEmotion{margin:14px 0}
+#instant .subdetails{border-top:1px solid var(--line);margin:8px 0 0;padding:0}
+#instant .subdetails>summary{cursor:pointer;justify-content:space-between}
+#instant .subdetails>summary:after{content:'+';font-size:21px}
+#instant .subdetails[open]>summary:after{content:'−'}
+#instant .subdetails[open]{padding-bottom:10px}
+#instant .level-caption{font-size:13px;margin:6px 0}
+.emotion-scale,.level-buttons{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.emotion-scale{flex-wrap:wrap;padding:4px 0}
+.level-buttons{flex:1;min-width:176px;max-width:224px}
+.level-buttons button{flex:1;border-radius:12px;background:var(--bg);padding:0;border:1px solid var(--line)}
+.level-buttons [aria-pressed=true]{background:var(--dark);color:white}
+.remove-word{padding:0 6px 0 0;font-size:15px;overflow-wrap:anywhere}
+.journal-when{font-size:14px;font-weight:600}
+#journal-date{width:auto;max-width:100%;padding:9px}
+.journal-facts{margin-bottom:16px}
+#instant fieldset{margin:18px 0}
+#eventImpulse{margin-top:10px}
+.journal-save{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:2;padding:8px 0;background:var(--bg)}
+#instant-cancel{width:100%}
+#instant-status:not(:empty){padding:6px 0 10px;color:#90372b;font-weight:600}
+#journal-message:not(:empty){margin-bottom:14px;background:var(--pale);color:var(--dark);padding:12px;border-radius:12px}
+.view#instant .rec{padding:0}
+#journal-pages .filters{margin-top:0}
+#journal-pages .journal-row{margin-top:10px;color:var(--muted);font-size:14px}
+.journal-day{font-size:16px;margin:20px 0 10px}
+#journal-export:disabled{opacity:.55;cursor:default}
+#instant :is(input,textarea,select,summary,.chip){scroll-margin-bottom:164px}
+@media(max-height:520px){.journal-save{position:static}}
+@media print{.reminder-banner{display:none!important}.rec>dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#emotion-wheel [role=button]{-webkit-tap-highlight-color:transparent}
+#instant .level-buttons button{scroll-margin-bottom:164px}
